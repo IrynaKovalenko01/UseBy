@@ -49,6 +49,44 @@ Swift and SwiftUI, SwiftData for on-device storage, VisionKit for barcode scanni
 
 A mac with the most recent version of Xcode or at least version 26.4
 
+## Simulator Setup
+
+Before running UseBy, make sure an iOS Simulator runtime and device are installed.
+
+1. Download an iOS Simulator
+
+- Open Xcode.
+
+- Go to Xcode → Settings → Components (or the Platforms section, depending on your Xcode version).
+
+- Find the iOS Simulator runtime you want to install.
+
+- Click the download/install button next to the runtime and wait for the installation to finish.
+
+- We recommend iOS 26.5 to match the simulator environment used by our CI.
+
+2. Create or verify a simulator
+
+- In Xcode, go to Window → Devices and Simulators.
+
+- Select the Simulators tab.
+
+- Verify that an iPhone simulator (preferably iPhone 17) is available.
+
+- If no simulator is listed, click the + button to create one. Select an iPhone device model and an installed iOS runtime.
+
+3. Select the simulator
+
+- Open UseBy.xcodeproj.
+
+- In the Xcode toolbar, next to the Run button, open the run destination dropdown.
+
+- Select the iPhone simulator.
+
+- Press Command + R or click Run to build and launch UseBy.
+
+- If the simulator does not appear in the run destination list, verify that its iOS runtime is installed and that the simulator is available in Devices and Simulators.
+
 ##  How to Build
 
 ```bash
