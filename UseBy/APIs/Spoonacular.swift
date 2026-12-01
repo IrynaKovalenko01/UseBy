@@ -92,6 +92,7 @@ struct SpoonacularRecipeInformation: Decodable, Identifiable {
     let summary: String?
     let instructions: String?
     let extendedIngredients: [SpoonacularIngredient]?
+    let analyzedInstructions: [SpoonacularInstructionBlock]?
 }
 
 /// ASK ALEX FOR KEY AND HE WILL GIVE IT TO YOU
