@@ -60,6 +60,20 @@ struct AddItemView: View {
         name.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// Explains why the typed name can't be saved, or nil when it's fine.
+    private var nameValidationMessage: String? {
+        guard !trimmedName.isEmpty else { return nil }
+        if trimmedName.rangeOfCharacter(from: .letters) == nil {
+            return "Item name needs at least one letter, like \"Milk\" or \"Eggs\"."
+        }
+        return nil
+    }
+
+    /// True when the Add to Kitchen button should be enabled.
+    private var canAddItem: Bool {
+        !trimmedName.isEmpty && nameValidationMessage == nil && canSaveExpiry
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -83,6 +97,12 @@ struct AddItemView: View {
                 } else {
                     TextField("Item name", text: $name)
                         .font(.title3)
+
+                    if let nameValidationMessage {
+                        Text(nameValidationMessage)
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                    }
                 }
 
                 if let lookupMessage {
@@ -165,12 +185,12 @@ struct AddItemView: View {
                     .frame(maxWidth: .infinity, minHeight: 54)
                     .background(
                         Color.cozyBrown.opacity(
-                            trimmedName.isEmpty ? 0.4 : 1
+                            canAddItem ? 1 : 0.4
                         ),
                         in: RoundedRectangle(cornerRadius: 18)
                     )
             }
-            .disabled(trimmedName.isEmpty || !canSaveExpiry)
+            .disabled(!canAddItem)
             .padding(.horizontal, 20)
             .padding(.vertical, 8)
             .background(Color.cozyCream)
