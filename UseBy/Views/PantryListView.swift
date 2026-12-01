@@ -371,6 +371,7 @@ struct PantryListView: View {
     private func deleteItems(at offsets: IndexSet) {
         let shownItems = filteredItems
         for index in offsets {
+            NotificationManager.shared.cancel(for: shownItems[index])
             modelContext.delete(shownItems[index])
         }
     }
@@ -383,6 +384,7 @@ struct PantryListView: View {
         guard !itemsToDelete.isEmpty else { return }
 
         for item in itemsToDelete {
+            NotificationManager.shared.cancel(for: item)
             modelContext.delete(item)
         }
 

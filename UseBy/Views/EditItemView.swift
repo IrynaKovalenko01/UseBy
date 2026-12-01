@@ -96,6 +96,7 @@ struct EditItemView: View {
         item.storageRaw = storage.rawValue
         item.quantity = quantity
         item.expiryDate = expiryDate
+        NotificationManager.shared.schedule(for: item)
         dismiss()
     }
 }

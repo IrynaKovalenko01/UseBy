@@ -252,6 +252,7 @@ struct AddItemView: View {
         )
 
         modelContext.addToPantry(newItem, from: shoppingItem)
+        NotificationManager.shared.schedule(for: newItem)
         dismiss()
     }
 
