@@ -31,7 +31,7 @@ final class PantryItem {
     var barcode: String?
     var expiryDate: Date
     var addedDate: Date
-
+    var notificationID: String = UUID().uuidString
     /// Creates a record from the values collected by an add-item workflow.
     ///
     /// Leave barcode as nil for manual entry. Pass the scanner payload for

@@ -307,11 +307,9 @@ struct AddItemView: View {
 
         // The model context inserts the pantry record, fulfills matching
         // shopping quantities, and optionally adds the item back to the list.
-        modelContext.addToPantry(
-            newItem,
-            from: shoppingItem,
-            addBackToShoppingList: addBackToShoppingList
-        )
+        modelContext.addToPantry(newItem, from: shoppingItem, addBackToShoppingList: addBackToShoppingList)
+        NotificationManager.shared.schedule(for: newItem)
+      
         dismiss()
     }
 
