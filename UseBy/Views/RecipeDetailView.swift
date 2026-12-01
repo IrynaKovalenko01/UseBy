@@ -7,6 +7,14 @@ struct RecipeDetailView: View {
     @State private var recipe: SpoonacularRecipeInformation?
     @State private var isLoading = false
     @State private var errorMessage: String?
+    /// Opens step-by-step cooking mode full screen.
+    @State private var showingCookingMode = false
+
+    /// The recipe's instructions as numbered steps, the same ones cooking mode uses.
+    private var steps: [CookingStep] {
+        guard let recipe else { return [] }
+        return CookingStepBuilder.steps(for: recipe)
+    }
 
     var body: some View {
         ScrollView {
@@ -31,6 +39,17 @@ struct RecipeDetailView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
 
+                    Button {
+                        showingCookingMode = true
+                    } label: {
+                        Label("Start Cooking", systemImage: "play.circle.fill")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, minHeight: 50)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.cozyBrown)
+                    .accessibilityIdentifier("startCookingButton")
+
                     Divider()
 
                     if let ingredients = recipe.extendedIngredients, !ingredients.isEmpty {
@@ -43,10 +62,16 @@ struct RecipeDetailView: View {
 
                     Divider()
 
-                    if let instructions = recipe.instructions, !instructions.isEmpty {
+                    if !steps.isEmpty {
                         Text("Instructions")
                             .font(.title3).bold()
-                        Text(instructions)
+                        ForEach(steps) { step in
+                            HStack(alignment: .top, spacing: 8) {
+                                Text("\(step.number).")
+                                    .bold()
+                                Text(step.text)
+                            }
+                        }
                     }
                 }
             }
@@ -62,6 +87,11 @@ struct RecipeDetailView: View {
                 errorMessage = "Couldn't load recipe details."
             }
             isLoading = false
+        }
+        .fullScreenCover(isPresented: $showingCookingMode) {
+            if let recipe {
+                CookingView(recipe: recipe)
+            }
         }
     }
 
