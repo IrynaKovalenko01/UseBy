@@ -47,7 +47,11 @@ Swift and SwiftUI, SwiftData for on-device storage, VisionKit for barcode scanni
 
 ## Requirements 
 
-A mac with the most recent version of Xcode or at least version 26.4
+- A mac with the most recent version of Xcode or at least version 26.4
+- Current xCode versions won't install on older macOS versions so update first
+- 50 GB of Free Disk (Xcode and iOS simulator)
+- You'll also need to download the iOS 26.5 Simulator runtime (see Simulator Setup below)
+
 
 ## Simulator Setup
 
