@@ -164,7 +164,7 @@ With an iPhone simulator selected, press play or run it with (Command + R). The 
 
 - The Shopping tab helps you keep track of food and groceries you need to purchase.
 
-1.1 Adding Items to Your Shopping List
+2.1 Adding Items to Your Shopping List
 
 -- Add items to your shopping list when you need to restock your pantry. Items can be added from the available shopping-list interface or through supported pantry-item actions.
 
@@ -172,7 +172,7 @@ With an iPhone simulator selected, press play or run it with (Command + R). The 
 
 -- Select a shopping-list item to update its information, such as its name or quantity, when those options are available.
 
-1.2 Transferring Purchased Items to Your Pantry
+2.2 Transferring Purchased Items to Your Pantry
 
 -- After purchasing groceries, you can transfer shopping-list items into your pantry rather than manually creating them again.
 
@@ -188,7 +188,13 @@ With an iPhone simulator selected, press play or run it with (Command + R). The 
 
 -- The purchased item is added to your pantry, and the shopping list is updated accordingly. If prompted, you may choose whether any remaining quantity should stay on the shopping list.
 
-4. Understanding Expiration Statuses
+3. Understanding Expiration Statuses
+
+Each Status is shown in a certain color:
+Expired = Purple
+0-2 Days = Red
+3-7 Days = Yellow
+8+ Days = Green
 
 UseBy displays expiration information to help you prioritize which foods to consume.
 
@@ -223,6 +229,10 @@ Today:
 - The Cook tab provides access to recipe-related functionality.
 
 - Recipe features require an API key and an internet connection.
+
+7. Notifications
+
+- UseBy will send notifications prior to an item's expiration. When prompted, please allow notifications if desired.
 
 
 
