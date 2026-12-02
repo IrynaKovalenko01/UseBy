@@ -1,4 +1,4 @@
-12. Coding Guidelines
+# Coding Guidelines
 
 In order to code UseBy for iOS devices, Swift will be used to code the application. This includes both SwiftUI and SwiftData.
 Here are the links for the coding guidelines that will be used by the team:
@@ -11,19 +11,17 @@ The reason why these guidelines were chosen was because of how easy it is for ot
 As for the other guidelines, it is there to really solidify good coding practices. The official Swift guidelines are really good, but it is missing a lot of information on formatting and structuring. This includes things like indentation, line length etc. The Github guidelines are there to fill any gaps in guidelines that the official site is missing.
 Overall, they are both widely used, well documented, and well supported by automated tooling. This makes it easy for new team members to learn and enforce. 
 
-Code Quality and Formatting:
+## Code Quality and Formatting:
 
 The project aims to maintain consistent Swift code style and quality.
 The following tools are planned for future integration but are not currently configured or enforced in the repository:
-
-- : Planned for automated Swift style and linting checks.
 
 - SwiftFormat: Planned for consistent code formatting, potentially through a pre-commit hook.
 
 Until these tools are configured, contributors should follow the existing coding conventions, prioritize readability, and resolve compiler warnings whenever possible.
 These tools are not currently required to be installed by contributors.
 
-GitHub Actions CI: 
+## GitHub Actions CI: 
 
 GitHub Actions currently runs the `UseByTests` unit test suite automatically.
 
@@ -34,34 +32,32 @@ Developers are expected to run both unit tests and UI tests locally before
 submitting a pull request. Code should also follow the project's coding
 conventions and guidelines.
 
-Code review checklist: 
+## Code review checklist: 
 Purpose: Manual confirmation that there is no style errors such as naming, documentation comments, no force unwraps or unhandled errors, and no leftover debug code that the previous checks didn’t catch.
 
-Xcode “Treat Warnings as Errors”: 
+## Xcode “Treat Warnings as Errors”: 
 Purpose: Prevents compiler warnings from accumulating in release builds. Allows for the application to run easier on devices
 
-////// Tool/Purpose Finished //////////
+## 1. GitHub Maintenance and Workflow
 
-1. GitHub Maintenance and Workflow
+We need to create good practices for Github control before starting the coding of our application. This will ensure that people are able to commit to the right branch. 
 
-We need to create good practices for Github control before starting the coding of our application. This will ensure that people are able to commit to the right 
+## 2. Branching
 
-2. Branching
 One branch per person, with the naming practice of firstname/dev (for example, alex/dev). This will operate as that person’s personal workspace.
 
 No direct pushing into main allowed. Merging requires a passing check and at least one teammate’s approval.
 
 Members are expected to sync their personal branches with main at least once a week so that they are always working on the most up to date code.
 
-Commit and Pushing in accordance with others
+### Commit and Pushing in accordance with others
 
 Members should push their code to their individual branch at least twice a week (ideally after every working session). This helps to save hard work and help with any surprise merge conflicts.
 
 Commit messages should have either a short summary line (for example, “Add barcode scanner view”), or reference the issue (for example, “Fix expiry color bug”).
 Never commit secrets, build artifacts, or personal Xcode settings.
 
-
-3. Pull Requests
+## 3. Pull Requests
 
 Each member opens a PR from their branch into main by Sunday evening. This gives the team members a standardized deadline to push code, allowing the group to evaluate progress on the Monday and Tuesday meetings.
 
