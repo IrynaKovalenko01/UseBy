@@ -11,15 +11,20 @@ The reason why these guidelines were chosen was because of how easy it is for ot
 As for the other guidelines, it is there to really solidify good coding practices. The official Swift guidelines are really good, but it is missing a lot of information on formatting and structuring. This includes things like indentation, line length etc. The Github guidelines are there to fill any gaps in guidelines that the official site is missing.
 Overall, they are both widely used, well documented, and well supported by automated tooling. This makes it easy for new team members to learn and enforce. 
 
-We'll go in order of Tool/Purpose for the Md File.
+Code Quality and Formatting:
 
-Tool: SwiftLint 
-Purpose: Automatically flags style violations. Configured through a shared .swiftlint.yml in the repo. Runs locally as an Xcode build phase.
+The project aims to maintain consistent Swift code style and quality.
+The following tools are planned for future integration but are not currently configured or enforced in the repository:
 
-Tool 2: SwiftFormat 
-Purpose: Auto-formats code (indentation, spacing, trailing commas) so style debates don’t come up in reviews. Run via a pre-commit hook. 
+- SwiftLint: Planned for automated Swift style and linting checks.
 
-Tool 3: GitHub Actions CI 
+- SwiftFormat: Planned for consistent code formatting, potentially through a pre-commit hook.
+
+Until these tools are configured, contributors should follow the existing coding conventions, prioritize readability, and resolve compiler warnings whenever possible.
+These tools are not currently required to be installed by contributors.
+
+GitHub Actions CI: 
+
 GitHub Actions currently runs the `UseByTests` unit test suite automatically.
 
 The following checks are not currently automated through CI:
@@ -30,10 +35,10 @@ Developers are expected to run both unit tests and UI tests locally before
 submitting a pull request. Code should also follow the project's coding
 conventions and guidelines.
 
-Tool 4: Code review checklist 
+Code review checklist: 
 Purpose: Manual confirmation that there is no style errors such as naming, documentation comments, no force unwraps or unhandled errors, and no leftover debug code that the previous checks didn’t catch.
 
-Tool 5: Xcode “Treat Warnings as Errors” 
+Xcode “Treat Warnings as Errors”: 
 Purpose: Prevents compiler warnings from accumulating in release builds. Allows for the application to run easier on devices
 
 ////// Tool/Purpose Finished //////////
