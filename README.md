@@ -269,7 +269,9 @@ When it's done press, "command + 6" to open your test navigator, green checkmark
 
 ## Test Example
 
-(all of this will be on a swift file, add to UseByTest itself or make a new file)
+Locations: 
+-  You can add onto an already existing test file within UseByTests
+- Create a new file **(be sure to include the struct and helper below)
 
 1. if you're creating a file start with these imports:
 
@@ -288,10 +290,25 @@ import Foundation
         // https://developer.apple.com/documentation/testing
     }
 
-// Here is an apple example 
+// You'll need this helper before writing a test
+@MainActor
+struct MyNewTests {
+
+    // this helper creates an Apple that will expire x days from now
+    func item(expiringIn days: Int) -> PantryItem {
+        var expiration = Date.now
+        if let date = Calendar.current.date(byAdding: .day, value: days, to: .now) {
+            expiration = date
+        }
+        return PantryItem(name: "Apple", category: "Produce", storage: .fridge,
+                          quantity: 1, expiryDate: expiration)
+    }
+
+    // Here is an apple example 
     @Test func appleSafe(){
          #expect(item(expiringIn: 8).urgency == .safe)
     }
+}
 ```
 
 3. Test on XCode and make sure it passes, then you can commit and open a PR. Just send a text if nobody has looked/approved yet.
