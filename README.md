@@ -275,7 +275,7 @@ We track bugs with **GitHub Issues**. Anyone can report one, no labels needed:
 
 The tests you can create/use at your own leisure can be found in the "UseByTests" folder. We'll be using Swift Testing and the formatting is also available within that file but, we'll leave it here as well for an example. (See section "Test Example")
 
-There are also UI tests but, they are well explained within the folder and the overall code is a bit broad to place here.
+There are also UI tests in the UseByUITests folder. Press command + U in Xcode and it'll run both the unit and UI tests as well.
 
 ## How To Test Code Yourself
 
