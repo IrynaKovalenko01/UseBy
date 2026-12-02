@@ -16,7 +16,7 @@ Code Quality and Formatting:
 The project aims to maintain consistent Swift code style and quality.
 The following tools are planned for future integration but are not currently configured or enforced in the repository:
 
-- SwiftLint: Planned for automated Swift style and linting checks.
+- : Planned for automated Swift style and linting checks.
 
 - SwiftFormat: Planned for consistent code formatting, potentially through a pre-commit hook.
 
@@ -29,7 +29,6 @@ GitHub Actions currently runs the `UseByTests` unit test suite automatically.
 
 The following checks are not currently automated through CI:
 - UI tests
-- SwiftLint
 
 Developers are expected to run both unit tests and UI tests locally before
 submitting a pull request. Code should also follow the project's coding
@@ -72,5 +71,5 @@ Each PR is required to have:
 Links to the relevant issue(s)
 A short description of what changed and how to test it
 Screenshots or screen recordings for UI changes
-Passing SwiftLint and tests
+Passing all unit tests in CI, UI tests run locally
 Authors resolve review comments themselves; reviewers re-approve once changes are made.
