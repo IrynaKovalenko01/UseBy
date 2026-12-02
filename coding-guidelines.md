@@ -1,5 +1,7 @@
 # Coding Guidelines
 
+For build and test instructions, see the README: [How to Build](README.md#how-to-build), [How to Test](README.md#how-to-test-command-line), [CI](README.md#ci)
+
 In order to code UseBy for iOS devices, Swift will be used to code the application. This includes both SwiftUI and SwiftData.
 Here are the links for the coding guidelines that will be used by the team:
 The official Swift coding guidelines:
