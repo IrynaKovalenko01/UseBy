@@ -108,6 +108,110 @@ With an iPhone simulator selected, press play or run it with (Command + R). The 
 - **Cook Tab:** Reccipes on the website come from the Spoonacular API, which requires a API key (it's free). Get one paste it into the 'apiKey' in 'UseBy/APIs/Spoonacular.swift.' Without a key the cook tab will just show an error.
 - **Calories Tab:** Log meals manually or log a serving from a recipe suggestion. Set a manual daily target or estimate one for adults using profile details. Profile information and meal logs are stored on-device. Recipe ideas use Spoonacular nutrition when available, with clearly labeled approximate offline suggestions when it is not.
 
+## UseBy User Guide
+
+1. Managing Your Pantry
+
+- The Pantry tab displays the food items currently stored in your pantry, refrigerator, or freezer.
+
+ 1.1 Adding an Item
+
+-- Open the Pantry tab.
+
+-- Select the Add Item button.
+
+-- Enter the item's name, category, storage location, quantity, and expiration date.
+
+-- If available, scan the item's barcode to retrieve product information.
+
+-- Save the item to add it to your pantry.
+
+-- Expiration dates may be entered manually or estimated using available product information.
+
+  1.2 Editing an Item
+
+-- Select an item from your pantry to open its details.
+
+-- Select Edit.
+
+-- Update the item's information, including its quantity, storage location, or expiration date.
+
+-- Save your changes.
+
+ 1.3 Discarding an Item
+
+-- Open the item's details.
+
+-- Select the option to discard or remove the item.
+
+-- Confirm the removal if prompted.
+
+-- Discarding an item removes it from your pantry inventory.
+
+2. Managing Your Shopping List
+
+- The Shopping tab helps you keep track of food and groceries you need to purchase.
+
+1.1 Adding Items to Your Shopping List
+
+-- Add items to your shopping list when you need to restock your pantry. Items can be added from the available shopping-list interface or through supported pantry-item actions.
+
+-- Editing Shopping List Items
+
+-- Select a shopping-list item to update its information, such as its name or quantity, when those options are available.
+
+1.2 Transferring Purchased Items to Your Pantry
+
+-- After purchasing groceries, you can transfer shopping-list items into your pantry rather than manually creating them again.
+
+-- Open the Shopping tab.
+
+-- Select the purchased item.
+
+-- Choose the option to add it to your pantry.
+
+-- Review or enter the item's pantry information, including its quantity, storage location, and expiration date.
+
+-- Confirm adding the item.
+
+-- The purchased item is added to your pantry, and the shopping list is updated accordingly. If prompted, you may choose whether any remaining quantity should stay on the shopping list.
+
+4. Understanding Expiration Statuses
+
+UseBy displays expiration information to help you prioritize which foods to consume.
+
+Expired:
+
+- The estimated or entered expiration date has passed.
+
+Today:
+
+- The item reaches its expiration date today.
+
+1 day left:
+
+- The item is expected to expire tomorrow.
+
+(some number) Days left:
+
+- The item has more than one day remaining before its expiration date.
+
+-- Expiration estimates may be based on product information and general storage guidelines when exact information is unavailable.
+
+-- Estimated expiration dates are intended as reminders and are not guarantees of food safety. Always inspect food appropriately and follow food-safety guidance.
+
+5. Barcode Scanning
+
+- Use the Scan tab to scan a food product's barcode when supported.
+
+- Scanning may help retrieve product information and simplify adding items to your pantry. Product information availability depends on the external database.
+
+6. Recipes
+
+- The Cook tab provides access to recipe-related functionality.
+
+- Recipe features require an API key and an internet connection.
+
 ### How expiration estimates work
 
 When adding or editing a food item, go to the
