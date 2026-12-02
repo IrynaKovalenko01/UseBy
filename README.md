@@ -45,6 +45,14 @@ UseBy/
 
 Swift and SwiftUI, SwiftData for on-device storage, VisionKit for barcode scanning, the Open Food Facts API for product lookup, USDA FoodKeeper data for shelf life, and the Spoonacular API for recipes.
 
+### How the pieces connect
+
+1. **SwiftUI views** show the screens and handle taps.
+2. **VisionKit** reads a barcode and sends the code to **Open Food Facts**, which returns the product name and category.
+3. The name and storage location go to **USDA FoodKeeper** to estimate a use-by date. If it can't be reached, the app uses a local estimate.
+4. Items are saved on the phone with **SwiftData**, and the pantry list updates automatically. Saving an item also schedules **expiration reminders** with iOS notifications.
+5. The **Cookbook** sends your soonest-expiring items to **Spoonacular** and ranks the recipes it returns by how urgently their ingredients need to be used.
+
 ## Requirements 
 
 - A mac with the most recent version of Xcode or at least version 26.4
@@ -216,6 +224,8 @@ Today:
 
 - Recipe features require an API key and an internet connection.
 
+
+
 ### How expiration estimates work
 
 When adding or editing a food item, go to the
@@ -249,11 +259,17 @@ xcodebuild test \
 ```
 ## Bug Tracking
 
-We track bugs and tasks with **GitHub Issues**
+We track bugs with **GitHub Issues**. Anyone can report one, no labels needed:
 
-- **Reporting A Bug:** Open a new issue with steps to reproduce, what you expected, and what happened. Just add a bug label to it.
+1. Go to the **Issues** tab and click **New issue**.
+2. Choose the **Bug report** template. It asks for:
+   - Steps to reproduce
+   - Expected result vs. actual result
+   - Device (iPhone model or simulator) and iOS version
+   - A screenshot, if you have one
+3. Click **Create**. The template adds the `bug` label for you.
 
-- **Fixing A Bug:** Reference the issue in your PR description so it closes automatically when merged.
+**Fixing a bug:** write `Fixes #<number>` in your pull request description so the issue closes automatically when it's merged.
 
 ## Testing
 
