@@ -20,8 +20,15 @@ Tool 2: SwiftFormat
 Purpose: Auto-formats code (indentation, spacing, trailing commas) so style debates don’t come up in reviews. Run via a pre-commit hook. 
 
 Tool 3: GitHub Actions CI 
-Purpose: Runs SwiftLint and the full test suite on every PR. A PR cannot merge if lint errors or failing tests are present. 
+GitHub Actions currently runs the `UseByTests` unit test suite automatically.
 
+The following checks are not currently automated through CI:
+- UI tests
+- SwiftLint
+
+Developers are expected to run both unit tests and UI tests locally before
+submitting a pull request. Code should also follow the project's coding
+conventions and guidelines.
 
 Tool 4: Code review checklist 
 Purpose: Manual confirmation that there is no style errors such as naming, documentation comments, no force unwraps or unhandled errors, and no leftover debug code that the previous checks didn’t catch.
