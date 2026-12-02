@@ -190,8 +190,9 @@ import Foundation
 
 ## CI
 
-Whenever you do a pull request to main the CI will begin running on whatever code you’re trying to merge.
+GitHub Actions automatically runs the `UseByTests` unit test suite whenever
+changes are submitted through the configured workflow.
 
-Testing begins using a Mac on GitHub’s server side, not your own. It’ll begin downloading your code all on GitHub’s Mac server, build out the app, and run any unit tests we specify within our "UseByTests" folder.
+UI tests are not currently executed through CI and should be run locally.
+Run in Xcode before submitting a pull request.
 
-Results of the test will be shown on pull request when it’s done. You’ll see a checkmark if everything is smooth otherwise you’ll get a X so I wouldn’t merge until any errors are resolved.
